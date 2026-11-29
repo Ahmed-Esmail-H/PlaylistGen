@@ -12,7 +12,7 @@ set(BUILD_GAMES    OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     raylib
     GIT_REPOSITORY https://github.com/raysan5/raylib.git
-    GIT_TAG        5.5
+    GIT_TAG        6.0
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(raylib)
@@ -21,7 +21,7 @@ FetchContent_MakeAvailable(raylib)
 FetchContent_Declare(
     raygui
     GIT_REPOSITORY https://github.com/raysan5/raygui.git
-    GIT_TAG        4.0
+    GIT_TAG        5.0
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(raygui)
@@ -34,6 +34,7 @@ add_executable(PlaylistGen ${SOURCES})
 target_include_directories(PlaylistGen PRIVATE
     ${CMAKE_SOURCE_DIR}/src
     ${raygui_SOURCE_DIR}/src
+    ${raygui_SOURCE_DIR}/styles
 )
 target_link_libraries(PlaylistGen PRIVATE raylib)
 
