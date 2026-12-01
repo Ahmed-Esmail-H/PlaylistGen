@@ -2,12 +2,13 @@
 #include "UI.h"
 #include "themes.h"
 #include "config.h"
+#include "Pages.h"
 #include <string>
 #include <iterator>
 using namespace std;
 
 
-enum Screen { HOME, SEARCH };
+enum Screen { HOME, SEARCH, RESULTS };
 static Screen screen = HOME;
 static bool themeMenuOpen = false;
 static int themeIndex = 0;
@@ -76,9 +77,15 @@ void welcomePage(float w, float h, Screen& screen)
 
 void searchPage(float w, float h, Screen& screen)
 {
-    if (GuiButton({ 10, 10, 150, 30 }, "return"))
-        screen = HOME;
+    PageResult r = drawSearchPage(w, h);
+    if (r == PAGE_HOME)    screen = HOME;
+    if (r == PAGE_RESULTS) screen = RESULTS;
+}
 
+void resultsPage(float w, float h, Screen& screen)
+{
+    if (drawResultsPage(w, h) == PAGE_SEARCH)
+        screen = SEARCH;
 }
 
 
@@ -91,6 +98,7 @@ void UISetup()
     SetTargetFPS(TARGET_FPS);
 
     names = themeNames();
+    loadAppData();
     bool themeMenuOpen = false;
     themeIndex = (int)distance(themes.begin(), themes.find("Default"));
 }
@@ -101,6 +109,7 @@ void Draw(float w, float h)
     {
     case HOME:   welcomePage(w, h, screen); break;
     case SEARCH: searchPage(w, h, screen);  break;
+    case RESULTS: resultsPage(w, h, screen); break;
     }
 
     GuiUnlock();
