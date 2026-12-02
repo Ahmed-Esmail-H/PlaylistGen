@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <limits>
 #include <iostream>
-
+#include <unordered_set>
 namespace
 {
 std::vector<std::string> parseCsvLine(const std::string& line)
@@ -108,6 +108,9 @@ std::vector<Song> loadSongsCsv(const std::string& filepath)
         "speechiness", "liveness", "tempo", "valence", "acousticness"
     };
 
+    
+    std::unordered_set<std::string> seen;
+    
     std::string line;
     while (std::getline(file, line))
     {
@@ -139,7 +142,7 @@ std::vector<Song> loadSongsCsv(const std::string& filepath)
             s.rawFeatures[f] = val;
         }
 
-        if (validRow)
+        if (validRow && seen.insert(s.track_name + "|" + s.artists).second)
             songs.push_back(std::move(s));
     }
 
