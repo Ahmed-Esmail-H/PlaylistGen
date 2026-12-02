@@ -5,16 +5,14 @@
 
 int main()
 {
-    UISetup();
+    UI ui;
     
     while (!WindowShouldClose())
     {
 
         BeginDrawing();
             ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
-
-            Draw((float)GetScreenWidth(), (float)GetScreenHeight());
-
+            ui.Draw((float)GetScreenWidth(), (float)GetScreenHeight());
         EndDrawing();
     }
 
