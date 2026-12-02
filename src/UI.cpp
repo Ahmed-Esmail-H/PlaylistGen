@@ -329,8 +329,6 @@ void UI::generate()
     }
     songsCompared = (int)scores.size();
 
-    }
-
 }
 
 
